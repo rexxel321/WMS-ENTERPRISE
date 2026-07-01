@@ -1,0 +1,6 @@
+@model Category
+@{
+    ViewData["Title"] = "Edit Category";
+}
+<div class="page-title"><div><h1>Edit Category</h1><p>Update category information.</p></div></div>
+@await Html.PartialAsync("_Form", Model)

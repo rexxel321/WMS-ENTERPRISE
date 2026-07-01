@@ -1,0 +1,19 @@
+@model IEnumerable<GoodsIssue>
+@{
+    ViewData["Title"] = "Goods Issue";
+}
+<div class="page-title">
+    <div><h1>Goods Issue</h1><p>Outgoing stock transactions with negative stock validation.</p></div>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Create Issue</a>
+</div>
+<section class="card-soft">
+    <table class="table align-middle datatable">
+        <thead><tr><th>Issue Number</th><th>Date</th><th>Department</th><th>Total Quantity</th></tr></thead>
+        <tbody>
+        @foreach (var issue in Model)
+        {
+            <tr><td>@issue.IssueNumber</td><td>@issue.IssueDate.ToString("yyyy-MM-dd")</td><td>@issue.Department</td><td>@issue.Details.Sum(x => x.Quantity).ToString("n2")</td></tr>
+        }
+        </tbody>
+    </table>
+</section>

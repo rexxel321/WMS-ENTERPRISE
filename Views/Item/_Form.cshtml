@@ -1,0 +1,16 @@
+@model Item
+<form method="post" class="card-soft form-card">
+    <input asp-for="ItemId" type="hidden" />
+    <input asp-for="CreatedAt" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-4"><label asp-for="ItemCode" class="form-label"></label><input asp-for="ItemCode" class="form-control" /><span asp-validation-for="ItemCode" class="text-danger small"></span></div>
+        <div class="col-md-8"><label asp-for="ItemName" class="form-label"></label><input asp-for="ItemName" class="form-control" /><span asp-validation-for="ItemName" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="CategoryId" class="form-label">Category</label><select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"><option value="">-- Select Category --</option></select><span asp-validation-for="CategoryId" class="text-danger small"></span></div>
+        <div class="col-md-2"><label asp-for="Unit" class="form-label"></label><input asp-for="Unit" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="CurrentStock" class="form-label"></label><input asp-for="CurrentStock" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="MinimumStock" class="form-label"></label><input asp-for="MinimumStock" class="form-control" /></div>
+        <div class="col-md-4"><label asp-for="RackLocation" class="form-label"></label><input asp-for="RackLocation" class="form-control" /></div>
+    </div>
+    <div class="mt-4"><button class="btn btn-primary">Save</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+</form>

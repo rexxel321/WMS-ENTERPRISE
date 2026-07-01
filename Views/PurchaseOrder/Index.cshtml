@@ -1,0 +1,32 @@
+@model IEnumerable<PurchaseOrder>
+@{
+    ViewData["Title"] = "Purchase Orders";
+}
+<div class="page-title">
+    <div><h1>Purchase Orders</h1><p>Manage procurement orders to suppliers.</p></div>
+    @if (User.IsInRole("Administrator")) { <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New PO</a> }
+</div>
+<section class="card-soft">
+    <table class="table align-middle datatable">
+        <thead><tr><th>PO #</th><th>Date</th><th>Supplier</th><th>Items</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var po in Model)
+        {
+            <tr>
+                <td>@po.OrderNumber</td>
+                <td>@po.OrderDate.ToString("yyyy-MM-dd")</td>
+                <td>@po.Supplier?.SupplierName</td>
+                <td>@po.Details.Count</td>
+                <td>
+                    <span class="badge-soft @(po.Status == PurchaseOrderStatus.Pending ? "badge-warn" : po.Status == PurchaseOrderStatus.Approved ? "badge-ok" : po.Status == PurchaseOrderStatus.Received ? "badge-ok" : "badge-danger-soft")">
+                        @po.Status
+                    </span>
+                </td>
+                <td class="text-end">
+                    <a asp-action="Details" asp-route-id="@po.PurchaseOrderId" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

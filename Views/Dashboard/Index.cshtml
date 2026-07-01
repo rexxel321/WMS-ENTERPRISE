@@ -1,0 +1,122 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="page-title">
+    <div>
+        <h1>Warehouse Dashboard</h1>
+        <p>Operational inventory, movement, and alert overview.</p>
+    </div>
+    <a asp-controller="GoodsReceipt" asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Receipt</a>
+</div>
+
+<section class="kpi-grid">
+    <div class="card-soft kpi-card">
+        <div class="kpi-top"><span>Total Inventory Value</span><span class="kpi-icon"><i class="bi bi-currency-dollar"></i></span></div>
+        <div class="kpi-value">@Model.TotalInventoryValue.ToString("c0")</div>
+        <div class="trend"><i class="bi bi-graph-up-arrow"></i> @Model.TotalStock.ToString("n0") stock units</div>
+    </div>
+    <div class="card-soft kpi-card">
+        <div class="kpi-top"><span>Goods Received Today</span><span class="kpi-icon"><i class="bi bi-arrow-down-circle"></i></span></div>
+        <div class="kpi-value">@Model.ReceivedToday.ToString("n0")</div>
+        <div class="trend">Monthly growth +8.4%</div>
+    </div>
+    <div class="card-soft kpi-card">
+        <div class="kpi-top"><span>Goods Issued Today</span><span class="kpi-icon"><i class="bi bi-arrow-up-circle"></i></span></div>
+        <div class="kpi-value">@Model.IssuedToday.ToString("n0")</div>
+        <div class="trend">Dispatch accuracy 99.2%</div>
+    </div>
+    <div class="card-soft kpi-card">
+        <div class="kpi-top"><span>Low Stock Items</span><span class="kpi-icon"><i class="bi bi-exclamation-triangle"></i></span></div>
+        <div class="kpi-value">@Model.LowStockCount</div>
+        <div class="trend text-warning">Critical reorder list</div>
+    </div>
+</section>
+
+<section class="grid-2">
+    <div class="card-soft">
+        <h5>Warehouse Capacity Distribution</h5>
+        <canvas id="capacityChart" height="190"></canvas>
+    </div>
+    <div class="card-soft">
+        <h5>Warehouse Activity</h5>
+        <canvas id="activityChart" height="190"></canvas>
+    </div>
+</section>
+
+<section class="card-soft table-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="m-0">Recent Warehouse Transactions</h5>
+        <a asp-controller="StockMovement" asp-action="Index" class="btn btn-outline-primary btn-sm">View stock card</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Transaction Number</th><th>Type</th><th>Item Name</th><th>Quantity</th><th>Location</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+            @foreach (var tx in Model.RecentTransactions)
+            {
+                <tr>
+                    <td>@tx.TransactionNumber</td>
+                    <td>@tx.TransactionType</td>
+                    <td>@tx.Item?.ItemName</td>
+                    <td>@tx.Quantity.ToString("n2")</td>
+                    <td>@tx.Location</td>
+                    <td>@tx.TransactionDate.ToString("yyyy-MM-dd")</td>
+                    <td><span class="badge-soft badge-ok">@tx.Status</span></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="grid-3">
+    <div class="card-soft">
+        <h5>Top 10 Most Active Items</h5>
+        <table class="table align-middle">
+            <thead><tr><th>Item</th><th>Stock</th><th>In</th><th>Out</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model.TopActiveItems)
+            {
+                <tr><td>@item.ItemName</td><td>@item.CurrentStock.ToString("n0")</td><td>@item.IncomingQuantity.ToString("n0")</td><td>@item.OutgoingQuantity.ToString("n0")</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-soft">
+        <h5>Low Stock Alerts</h5>
+        @foreach (var item in Model.LowStockItems)
+        {
+            <div class="d-flex justify-content-between border-bottom py-2">
+                <span>@item.ItemName <small class="text-muted">@item.RackLocation</small></span>
+                <span class="badge-soft badge-danger-soft">@item.CurrentStock.ToString("n0") / @item.MinimumStock.ToString("n0")</span>
+            </div>
+        }
+    </div>
+    <div class="card-soft">
+        <h5>Approval & Expiry Panel</h5>
+        <p><span class="badge-soft badge-warn">3 Pending</span> supplier confirmations</p>
+        <p><span class="badge-soft badge-danger-soft">2 Critical</span> expiring inventory batches</p>
+        <p><span class="badge-soft badge-ok">12 Completed</span> cycle count tasks</p>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+    const receiptSeries = @Html.Raw(Model.MonthlyReceiptSeries);
+    const issueSeries = @Html.Raw(Model.MonthlyIssueSeries);
+    new Chart(document.getElementById("capacityChart"), {
+        type: "doughnut",
+        data: { labels: ["Occupied", "Reserved", "Available"], datasets: [{ data: [62, 18, 20], backgroundColor: ["#3B82F6", "#F59E0B", "#22C55E"] }] },
+        options: { plugins: { legend: { position: "bottom" } } }
+    });
+    new Chart(document.getElementById("activityChart"), {
+        type: "bar",
+        data: { labels: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], datasets: [
+            { label: "Goods Receipt", data: receiptSeries, backgroundColor: "#3B82F6" },
+            { label: "Goods Issue", data: issueSeries, backgroundColor: "#22C55E" }
+        ]},
+        options: { responsive: true, scales: { x: { stacked: true }, y: { stacked: true } } }
+    });
+</script>
+}

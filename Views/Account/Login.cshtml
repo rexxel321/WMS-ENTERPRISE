@@ -1,0 +1,29 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+<div class="login-page">
+    <section class="login-panel">
+        <div class="login-copy">
+            <span class="eyebrow">Warehouse Management System</span>
+            <h1>Enterprise inventory control for modern operations.</h1>
+            <p>Track stock movement, supplier activity, low-stock alerts, and daily warehouse performance from one clean dashboard.</p>
+        </div>
+        <form asp-action="Login" method="post" class="login-card">
+            <h2>Sign in</h2>
+            <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" placeholder="admin@wms.local" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+            <label asp-for="Password" class="form-label mt-3"></label>
+            <input asp-for="Password" class="form-control" placeholder="Admin@123" />
+            <span asp-validation-for="Password" class="text-danger small"></span>
+            <div class="form-check mt-3">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label"></label>
+            </div>
+            <button class="btn btn-primary w-100 mt-4" type="submit">Login</button>
+            <p class="demo-login">Demo: admin@wms.local / Admin@123</p>
+        </form>
+    </section>
+</div>

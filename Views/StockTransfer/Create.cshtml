@@ -1,0 +1,17 @@
+@model StockTransferViewModel
+@{
+    ViewData["Title"] = "Stock Transfer";
+}
+<div class="page-title"><div><h1>Stock Transfer</h1><p>Move stock between warehouse locations.</p></div></div>
+<form asp-action="Create" method="post" class="card-soft form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-8"><label asp-for="ItemId" class="form-label">Item</label><select asp-for="ItemId" asp-items="Model.Items" class="form-select"><option value="">-- Select Item --</option></select><span asp-validation-for="ItemId" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="Quantity" class="form-label"></label><input asp-for="Quantity" class="form-control" type="number" min="0.01" step="0.01" /><span asp-validation-for="Quantity" class="text-danger small"></span></div>
+        <div class="col-md-6"><label asp-for="SourceLocation" class="form-label">Source Location</label><input asp-for="SourceLocation" class="form-control" placeholder="e.g. A1-01" /><span asp-validation-for="SourceLocation" class="text-danger small"></span></div>
+        <div class="col-md-6"><label asp-for="DestinationLocation" class="form-label">Destination Location</label><input asp-for="DestinationLocation" class="form-control" placeholder="e.g. B2-12" /><span asp-validation-for="DestinationLocation" class="text-danger small"></span></div>
+        <div class="col-md-6"><label asp-for="TransferDate" class="form-label">Transfer Date</label><input asp-for="TransferDate" type="date" class="form-control" /></div>
+        <div class="col-md-12"><label asp-for="Notes" class="form-label"></label><textarea asp-for="Notes" class="form-control" rows="2"></textarea></div>
+    </div>
+    <div class="mt-4"><button class="btn btn-primary">Transfer</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+</form>

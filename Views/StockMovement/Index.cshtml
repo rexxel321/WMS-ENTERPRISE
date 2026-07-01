@@ -1,0 +1,26 @@
+@model IEnumerable<StockMovement>
+@{
+    ViewData["Title"] = "Stock Movement";
+}
+<div class="page-title"><div><h1>Stock Movement</h1><p>Transaction history with running balances.</p></div></div>
+<section class="card-soft mb-3">
+    <form class="row g-3">
+        <div class="col-md-4"><label class="form-label">From</label><input name="fromDate" value="@ViewBag.FromDate" type="date" class="form-control" /></div>
+        <div class="col-md-4"><label class="form-label">To</label><input name="toDate" value="@ViewBag.ToDate" type="date" class="form-control" /></div>
+        <div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary">Filter</button></div>
+    </form>
+</section>
+<section class="card-soft">
+    <table class="table align-middle datatable">
+        <thead><tr><th>Number</th><th>Date</th><th>Type</th><th>Item</th><th>Quantity</th><th>Balance</th><th>Location</th><th>Status</th></tr></thead>
+        <tbody>
+        @foreach (var movement in Model)
+        {
+            <tr>
+                <td>@movement.TransactionNumber</td><td>@movement.TransactionDate.ToString("yyyy-MM-dd")</td><td>@movement.TransactionType</td><td>@movement.Item?.ItemName</td>
+                <td>@movement.Quantity.ToString("n2")</td><td>@movement.BalanceAfterTransaction.ToString("n2")</td><td>@movement.Location</td><td><span class="badge-soft badge-ok">@movement.Status</span></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

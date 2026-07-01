@@ -1,0 +1,13 @@
+@model Item
+@{
+    ViewData["Title"] = "Item Details";
+}
+<div class="page-title"><div><h1>@Model.ItemName</h1><p>@Model.ItemCode | @Model.RackLocation</p></div></div>
+<section class="card-soft">
+    <dl class="row">
+        <dt class="col-sm-3">Category</dt><dd class="col-sm-9">@(Model.Category?.Name ?? "-")</dd>
+        <dt class="col-sm-3">Current Stock</dt><dd class="col-sm-9">@Model.CurrentStock.ToString("n2") @Model.Unit</dd>
+        <dt class="col-sm-3">Minimum Stock</dt><dd class="col-sm-9">@Model.MinimumStock.ToString("n2") @Model.Unit</dd>
+        <dt class="col-sm-3">Status</dt><dd class="col-sm-9"><span class="badge-soft @(Model.IsLowStock ? "badge-danger-soft" : "badge-ok")">@(Model.IsLowStock ? "Low Stock" : "Healthy")</span></dd>
+    </dl>
+</section>

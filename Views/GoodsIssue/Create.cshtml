@@ -1,0 +1,24 @@
+@model GoodsIssueViewModel
+@{
+    ViewData["Title"] = "Create Goods Issue";
+}
+<div class="page-title"><div><h1>Create Goods Issue</h1><p>Select a department and add outgoing inventory lines.</p></div></div>
+<form asp-action="Create" method="post" class="card-soft form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-7"><label asp-for="Department" class="form-label"></label><input asp-for="Department" class="form-control" placeholder="Production Line A" /></div>
+        <div class="col-md-5"><label asp-for="IssueDate" class="form-label">Issue Date</label><input asp-for="IssueDate" type="date" class="form-control" /></div>
+    </div>
+    <div id="issueLines" class="line-list">
+        @for (var i = 0; i < Model.Lines.Count; i++)
+        {
+            <div class="dynamic-row">
+                <div><label class="form-label">Item</label><select name="Lines[@i].ItemId" class="form-select" asp-items="Model.Items"></select></div>
+                <div><label class="form-label">Quantity</label><input name="Lines[@i].Quantity" class="form-control" type="number" min="0.01" step="0.01" value="@Model.Lines[i].Quantity" /></div>
+                <button type="button" class="btn btn-outline-danger remove-line"><i class="bi bi-x-lg"></i></button>
+            </div>
+        }
+    </div>
+    <button type="button" class="btn btn-outline-primary add-line" data-target="#issueLines"><i class="bi bi-plus-lg"></i> Add Row</button>
+    <div class="mt-4"><button class="btn btn-primary">Post Issue</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+</form>

@@ -1,0 +1,26 @@
+@model PurchaseOrderViewModel
+@{
+    ViewData["Title"] = "Create Purchase Order";
+}
+<div class="page-title"><div><h1>Create Purchase Order</h1><p>Order items from a supplier.</p></div></div>
+<form asp-action="Create" method="post" class="card-soft form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-7"><label asp-for="SupplierId" class="form-label">Supplier</label><select asp-for="SupplierId" asp-items="Model.Suppliers" class="form-select"><option value="">-- Select Supplier --</option></select><span asp-validation-for="SupplierId" class="text-danger small"></span></div>
+        <div class="col-md-5"><label asp-for="OrderDate" class="form-label">Order Date</label><input asp-for="OrderDate" type="date" class="form-control" /></div>
+        <div class="col-md-6"><label asp-for="ExpectedDate" class="form-label">Expected Delivery</label><input asp-for="ExpectedDate" type="date" class="form-control" /></div>
+        <div class="col-md-12"><label asp-for="Notes" class="form-label"></label><textarea asp-for="Notes" class="form-control" rows="2"></textarea></div>
+    </div>
+    <div id="poLines" class="line-list">
+        @for (var i = 0; i < Model.Lines.Count; i++)
+        {
+            <div class="dynamic-row">
+                <div><label class="form-label">Item</label><select name="Lines[@i].ItemId" class="form-select" asp-items="Model.Items"></select></div>
+                <div><label class="form-label">Quantity</label><input name="Lines[@i].Quantity" class="form-control" type="number" min="0.01" step="0.01" value="@Model.Lines[i].Quantity" /></div>
+                <button type="button" class="btn btn-outline-danger remove-line"><i class="bi bi-x-lg"></i></button>
+            </div>
+        }
+    </div>
+    <button type="button" class="btn btn-outline-primary add-line" data-target="#poLines"><i class="bi bi-plus-lg"></i> Add Row</button>
+    <div class="mt-4"><button class="btn btn-primary">Create PO</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+</form>

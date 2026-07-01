@@ -1,0 +1,28 @@
+@model IEnumerable<Supplier>
+@{
+    ViewData["Title"] = "Suppliers";
+}
+<div class="page-title">
+    <div><h1>Suppliers</h1><p>Maintain approved vendor and logistics partner records.</p></div>
+    @if (User.IsInRole("Administrator")) { <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Supplier</a> }
+</div>
+<section class="card-soft">
+    <table class="table align-middle datatable">
+        <thead><tr><th>Supplier</th><th>Address</th><th>Phone</th><th>Email</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var supplier in Model)
+        {
+            <tr>
+                <td>@supplier.SupplierName</td><td>@supplier.Address</td><td>@supplier.PhoneNumber</td><td>@supplier.Email</td>
+                <td class="text-end">
+                    @if (User.IsInRole("Administrator"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@supplier.SupplierId" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" asp-route-id="@supplier.SupplierId" method="post" class="d-inline"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

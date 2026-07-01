@@ -1,0 +1,16 @@
+@model IEnumerable<User>
+@{
+    ViewData["Title"] = "Users";
+}
+<div class="page-title"><div><h1>Users</h1><p>Role-based access overview.</p></div></div>
+<section class="card-soft">
+    <table class="table align-middle datatable">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr></thead>
+        <tbody>
+        @foreach (var user in Model)
+        {
+            <tr><td>@user.FullName</td><td>@user.Email</td><td><span class="badge-soft badge-ok">@user.Role</span></td><td>@user.CreatedAt.ToString("yyyy-MM-dd")</td></tr>
+        }
+        </tbody>
+    </table>
+</section>

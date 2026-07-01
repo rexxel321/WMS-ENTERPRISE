@@ -1,0 +1,6 @@
+@model Supplier
+@{
+    ViewData["Title"] = "Create Supplier";
+}
+<div class="page-title"><div><h1>Add Supplier</h1><p>Create a supplier master record.</p></div></div>
+@await Html.PartialAsync("_Form", Model)

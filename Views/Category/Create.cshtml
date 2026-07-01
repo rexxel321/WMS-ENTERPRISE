@@ -1,0 +1,6 @@
+@model Category
+@{
+    ViewData["Title"] = "Create Category";
+}
+<div class="page-title"><div><h1>Add Category</h1><p>Create a new item category.</p></div></div>
+@await Html.PartialAsync("_Form", Model)

@@ -1,0 +1,19 @@
+@model IEnumerable<GoodsReceipt>
+@{
+    ViewData["Title"] = "Goods Receipt";
+}
+<div class="page-title">
+    <div><h1>Goods Receipt</h1><p>Incoming stock transactions posted by supplier.</p></div>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Create Receipt</a>
+</div>
+<section class="card-soft">
+    <table class="table align-middle datatable">
+        <thead><tr><th>Receipt Number</th><th>Date</th><th>Supplier</th><th>Total Quantity</th></tr></thead>
+        <tbody>
+        @foreach (var receipt in Model)
+        {
+            <tr><td>@receipt.ReceiptNumber</td><td>@receipt.ReceiptDate.ToString("yyyy-MM-dd")</td><td>@receipt.Supplier?.SupplierName</td><td>@receipt.Details.Sum(x => x.Quantity).ToString("n2")</td></tr>
+        }
+        </tbody>
+    </table>
+</section>

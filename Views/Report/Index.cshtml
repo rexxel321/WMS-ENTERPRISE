@@ -1,0 +1,50 @@
+@model ReportViewModel
+@{
+    ViewData["Title"] = "Reports";
+    var fromRoute = Model.FromDate.ToString("yyyy-MM-dd");
+    var toRoute = Model.ToDate.ToString("yyyy-MM-dd");
+}
+<div class="page-title">
+    <div><h1>Reports</h1><p>Inventory, supplier, stock movement, and utilization reporting.</p></div>
+    <div class="d-flex gap-2">
+        <a asp-action="InventoryExcel" class="btn btn-outline-success"><i class="bi bi-file-earmark-excel"></i> Excel</a>
+        <a asp-action="StockMovementPdf" asp-route-fromDate="@fromRoute" asp-route-toDate="@toRoute" class="btn btn-outline-danger"><i class="bi bi-filetype-pdf"></i> PDF</a>
+    </div>
+</div>
+<section class="card-soft mb-3">
+    <form class="row g-3">
+        <div class="col-md-4"><label class="form-label">From</label><input name="fromDate" value="@Model.FromDate.ToString("yyyy-MM-dd")" type="date" class="form-control" /></div>
+        <div class="col-md-4"><label class="form-label">To</label><input name="toDate" value="@Model.ToDate.ToString("yyyy-MM-dd")" type="date" class="form-control" /></div>
+        <div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary">Apply</button></div>
+    </form>
+</section>
+<section class="grid-2">
+    <div class="card-soft"><h5>Inventory Trend</h5><canvas id="inventoryTrend" height="190"></canvas></div>
+    <div class="card-soft"><h5>Supplier Activity</h5><canvas id="supplierActivity" height="190"></canvas></div>
+</section>
+<section class="grid-2">
+    <div class="card-soft"><h5>Stock Movement Trend</h5><canvas id="movementTrend" height="190"></canvas></div>
+    <div class="card-soft"><h5>Warehouse Utilization</h5><canvas id="utilizationTrend" height="190"></canvas></div>
+</section>
+<section class="card-soft table-card">
+    <h5>Stock Movement Report</h5>
+    <table class="table align-middle datatable">
+        <thead><tr><th>Date</th><th>Type</th><th>Item</th><th>Qty</th><th>Balance</th></tr></thead>
+        <tbody>
+        @foreach (var movement in Model.Movements)
+        {
+            <tr><td>@movement.TransactionDate.ToString("yyyy-MM-dd")</td><td>@movement.TransactionType</td><td>@movement.Item?.ItemName</td><td>@movement.Quantity.ToString("n2")</td><td>@movement.BalanceAfterTransaction.ToString("n2")</td></tr>
+        }
+        </tbody>
+    </table>
+</section>
+@section Scripts {
+<script>
+    const itemLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Items.Take(8).Select(x => x.ItemName)));
+    const itemStock = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Items.Take(8).Select(x => x.CurrentStock)));
+    new Chart(document.getElementById("inventoryTrend"), { type: "line", data: { labels: itemLabels, datasets: [{ label: "Stock", data: itemStock, borderColor: "#3B82F6", tension: .35 }] } });
+    new Chart(document.getElementById("supplierActivity"), { type: "bar", data: { labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Suppliers.Select(x => x.SupplierName))), datasets: [{ label: "Receipts", data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Suppliers.Select(x => x.GoodsReceipts.Count))), backgroundColor: "#22C55E" }] } });
+    new Chart(document.getElementById("movementTrend"), { type: "bar", data: { labels: ["Receipt", "Issue"], datasets: [{ label: "Quantity", data: [@Model.Movements.Where(x => x.TransactionType == TransactionType.Receipt).Sum(x => x.Quantity), @Model.Movements.Where(x => x.TransactionType == TransactionType.Issue).Sum(x => x.Quantity)], backgroundColor: ["#3B82F6", "#F59E0B"] }] } });
+    new Chart(document.getElementById("utilizationTrend"), { type: "doughnut", data: { labels: ["Occupied", "Reserved", "Available"], datasets: [{ data: [65, 15, 20], backgroundColor: ["#3B82F6", "#F59E0B", "#22C55E"] }] } });
+</script>
+}

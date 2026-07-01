@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Locations";
+}
+<div class="page-title"><div><h1>Locations</h1><p>Rack location overview for future QR and multi-warehouse expansion.</p></div></div>
+<section class="grid-3">
+    @foreach (var zone in new[] { "A Zone", "B Zone", "C Zone", "D Zone", "E Zone", "Reserved" })
+    {
+        <div class="card-soft">
+            <h5>@zone</h5>
+            <p class="text-muted">Capacity allocation, rack status, and put-away rules can be extended here.</p>
+            <span class="badge-soft badge-ok">Available</span>
+        </div>
+    }
+</section>

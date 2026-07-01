@@ -1,0 +1,36 @@
+@model IEnumerable<Item>
+@{
+    ViewData["Title"] = "Inventory";
+}
+<div class="page-title">
+    <div><h1>Inventory</h1><p>Search, filter, export, and maintain warehouse master items.</p></div>
+    @if (User.IsInRole("Administrator")) { <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Item</a> }
+</div>
+<section class="card-soft">
+    <div class="d-flex gap-2 mb-3">
+        <a asp-controller="Report" asp-action="InventoryExcel" class="btn btn-outline-success"><i class="bi bi-file-earmark-excel"></i> Export Excel</a>
+        <a asp-controller="Report" asp-action="StockMovementPdf" class="btn btn-outline-danger"><i class="bi bi-filetype-pdf"></i> Export PDF</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle datatable">
+            <thead><tr><th>Item Code</th><th>Item Name</th><th>Category</th><th>Stock</th><th>Unit</th><th>Location</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ItemCode</td><td>@item.ItemName</td><td>@(item.Category?.Name ?? "-")</td><td>@item.CurrentStock.ToString("n2")</td><td>@item.Unit</td><td>@item.RackLocation</td>
+                    <td><span class="badge-soft @(item.IsLowStock ? "badge-danger-soft" : "badge-ok")">@(item.IsLowStock ? "Low Stock" : "Healthy")</span></td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@item.ItemId" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.ItemId" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                            <form asp-action="Delete" asp-route-id="@item.ItemId" method="post" class="d-inline"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

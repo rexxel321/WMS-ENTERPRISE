@@ -1,0 +1,59 @@
+@model PurchaseOrder
+@{
+    ViewData["Title"] = "PO " + Model.OrderNumber;
+}
+<div class="page-title">
+    <div><h1>@Model.OrderNumber</h1><p>@Model.Supplier?.SupplierName | @Model.Status</p></div>
+    <div class="d-flex gap-2">
+        @if (Model.Status == PurchaseOrderStatus.Pending && User.IsInRole("Administrator"))
+        {
+            <form asp-action="Approve" asp-route-id="@Model.PurchaseOrderId" method="post" class="d-inline">
+                <button class="btn btn-success"><i class="bi bi-check-lg"></i> Approve</button>
+            </form>
+            <form asp-action="Cancel" asp-route-id="@Model.PurchaseOrderId" method="post" class="d-inline">
+                <button class="btn btn-outline-danger"><i class="bi bi-x-lg"></i> Cancel</button>
+            </form>
+        }
+        @if (Model.Status == PurchaseOrderStatus.Approved && User.IsInRole("Administrator"))
+        {
+            <form asp-action="Receive" asp-route-id="@Model.PurchaseOrderId" method="post" class="d-inline">
+                <button class="btn btn-primary"><i class="bi bi-arrow-down-circle"></i> Receive All</button>
+            </form>
+            <form asp-action="Cancel" asp-route-id="@Model.PurchaseOrderId" method="post" class="d-inline">
+                <button class="btn btn-outline-danger"><i class="bi bi-x-lg"></i> Cancel</button>
+            </form>
+        }
+    </div>
+</div>
+
+<section class="card-soft mb-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-2">Supplier</dt><dd class="col-sm-4">@Model.Supplier?.SupplierName</dd>
+        <dt class="col-sm-2">Order Date</dt><dd class="col-sm-4">@Model.OrderDate.ToString("yyyy-MM-dd")</dd>
+        <dt class="col-sm-2">Expected Date</dt><dd class="col-sm-4">@(Model.ExpectedDate?.ToString("yyyy-MM-dd") ?? "-")</dd>
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-4">
+            <span class="badge-soft @(Model.Status == PurchaseOrderStatus.Pending ? "badge-warn" : Model.Status == PurchaseOrderStatus.Approved ? "badge-ok" : Model.Status == PurchaseOrderStatus.Received ? "badge-ok" : "badge-danger-soft")">
+                @Model.Status
+            </span>
+        </dd>
+        @if (!string.IsNullOrEmpty(Model.Notes)) { <dt class="col-sm-2">Notes</dt><dd class="col-sm-10">@Model.Notes</dd> }
+    </dl>
+</section>
+
+<section class="card-soft">
+    <table class="table align-middle">
+        <thead><tr><th>Item</th><th>Ordered</th><th>Received</th><th>Remaining</th></tr></thead>
+        <tbody>
+        @foreach (var detail in Model.Details)
+        {
+            <tr>
+                <td>@detail.Item?.ItemCode - @detail.Item?.ItemName</td>
+                <td>@detail.Quantity.ToString("n2")</td>
+                <td>@detail.ReceivedQuantity.ToString("n2")</td>
+                <td>@((detail.Quantity - detail.ReceivedQuantity).ToString("n2"))</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

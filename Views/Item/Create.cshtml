@@ -1,0 +1,6 @@
+@model Item
+@{
+    ViewData["Title"] = "Create Item";
+}
+<div class="page-title"><div><h1>Add Item</h1><p>Create a unique inventory master record.</p></div></div>
+@await Html.PartialAsync("_Form", Model)

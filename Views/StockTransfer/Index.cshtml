@@ -1,0 +1,26 @@
+@model IEnumerable<TransferGroupViewModel>
+@{
+    ViewData["Title"] = "Stock Transfer";
+}
+<div class="page-title">
+    <div><h1>Stock Transfers</h1><p>History of stock movements between locations.</p></div>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Transfer</a>
+</div>
+<section class="card-soft">
+    <table class="table align-middle datatable">
+        <thead><tr><th>Transfer #</th><th>Date</th><th>Item</th><th>Qty</th><th>From</th><th>To</th></tr></thead>
+        <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.TransferNumber</td>
+                <td>@t.TransferDate.ToString("yyyy-MM-dd")</td>
+                <td>@t.ItemCode - @t.ItemName</td>
+                <td>@t.Quantity.ToString("n2")</td>
+                <td><span class="badge badge-soft badge-ok">@t.SourceLocation</span></td>
+                <td><span class="badge badge-soft badge-warn">@t.DestinationLocation</span></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

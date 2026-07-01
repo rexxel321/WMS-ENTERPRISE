@@ -1,0 +1,6 @@
+@model Item
+@{
+    ViewData["Title"] = "Edit Item";
+}
+<div class="page-title"><div><h1>Edit Item</h1><p>Update inventory master data.</p></div></div>
+@await Html.PartialAsync("_Form", Model)
